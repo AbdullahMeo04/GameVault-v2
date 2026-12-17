@@ -10,28 +10,36 @@ Nom i cognoms: ______________________
 2. Obre el projecte amb IntelliJ (és un projecte Maven).
 3. Executa `cat.pratfp.gamevault.ressenyes.ProvaRessenyes`.
 
-## FORAT 10 · Preguntes (respon amb 2-4 línies cadascuna)
+## GAP 10 · Questions (answer each in 2-4 lines)
 
-**1. Connectors (CA 2.1).** Digues un avantatge i un inconvenient de
-fer servir un connector JDBC com el de MariaDB.
+**1. Connectors (CA 2.1).** Give one advantage and one drawback of
+using a JDBC connector such as MariaDB's.
 
-> Resposta:
+> Answer:
+The JDBC connector lets a Java program connect to MariaDB and run SQL queries.
+One drawback is that the connector must be added and configured; if the connection fails, the application cannot access the data.
 
-**2. Encastat o independent (CA 2.2).** MariaDB és un gestor
-independent i SQLite és encastat. Quina diferència hi ha? Per a què
-faries servir cadascun a GameVault?
+**2. Embedded or independent (CA 2.2).** MariaDB is an independent
+database server and SQLite is embedded. What is the difference? What
+would you use each one for in GameVault?
 
-> Resposta:
+> Answer:
+MariaDB runs as a separate server that multiple applications can connect to. SQLite is built into the application and stores data in a file.
+I would use MariaDB in GameVault to share data between users, and SQLite for local tests or an app that does not need a server.
 
-**3. L'estructura de la taula (CA 2.5).** Mira el `CREATE TABLE
-ressenya` de `sql/01_gamevault_proves.sql`. Quina restricció impedeix
-que un jugador escrigui dues ressenyes del mateix joc? I quina fa
-fallar la ressenya «dolenta» de l'apartat C?
+**3. Table structure (CA 2.5).** Look at the `CREATE TABLE ressenya`
+statement in `sql/01_gamevault_proves.sql`. Which constraint prevents
+a player from writing two reviews for the same game? Which one makes
+the "bad" review in section C fail?
 
-> Resposta:
+> Answer:
+The `UNIQUE (joc_id, jugador_id)` constraint prevents a player from reviewing the same game twice.
+The bad review fails because of the `fk_res_jugador` foreign key: player 99 does not exist.
 
-## Declaració d'ús d'IA
+## AI use declaration
 
-Si has fet servir alguna eina d'IA, digues quina i per a què.
+If you used any AI tools, say which ones and what you used them for.
 
-> Resposta:
+> Answer:
+I used ChatGPT to translate and understand the questions, get help with Java/JDBC, and draft these README responses.
+
