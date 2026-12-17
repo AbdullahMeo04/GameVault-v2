@@ -35,4 +35,3 @@ fallar la ressenya «dolenta» de l'apartat C?
 Si has fet servir alguna eina d'IA, digues quina i per a què.
 
 > Resposta:
-
